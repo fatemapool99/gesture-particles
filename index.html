@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>3D Gesture Particle Motion</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%236fd6ff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #05070f;
+      --panel: rgba(12, 20, 36, 0.74);
+      --border: rgba(111, 214, 255, 0.2);
+      --text: #e8f4ff;
+      --muted: #9bb3cc;
+      --accent: #6fd6ff;
+      --accent-strong: #3fb8f5;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #0d1b33 0%, var(--bg) 70%);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    #scene {
+      position: fixed;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #hud {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: minmax(0, 420px) auto;
+      grid-template-rows: auto 1fr auto;
+      gap: 14px;
+      padding: 20px;
+      pointer-events: none;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .intro { grid-column: 1; grid-row: 1; }
+    .metrics {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+      min-width: 200px;
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: 8px 14px;
+      align-items: baseline;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    #status {
+      margin: 0 0 14px;
+      min-height: 2.9em;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    button {
+      pointer-events: auto;
+      cursor: pointer;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #04121f;
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      box-shadow: 0 6px 18px rgba(63, 184, 245, 0.3);
+      transition: transform 0.12s ease, opacity 0.12s ease, box-shadow 0.12s ease;
+    }
+    button:hover:not(:disabled) { transform: translateY(-1px); }
+    button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    button:disabled { cursor: default; opacity: 0.55; box-shadow: none; }
+    .label {
+      color: var(--muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .hint {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      justify-self: center;
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      #hud { grid-template-columns: 1fr; padding: 12px; }
+      .metrics {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: stretch;
+        grid-template-columns: auto 1fr auto 1fr;
+      }
+      .hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <section class="panel intro">
+      <h1>3D Gesture Particle Motion</h1>
+      <p id="status" role="status">Loading scene…</p>
+      <button id="start" type="button">Start camera</button>
+    </section>
+    <section class="panel metrics" aria-label="Live measurements">
+      <span class="label">FPS</span><span class="value" id="fps">–</span>
+      <span class="label">Detect</span><span class="value" id="detect">–</span>
+      <span class="label">Shape</span><span class="value" id="shape">–</span>
+      <span class="label">Gesture</span><span class="value" id="gesture">–</span>
+    </section>
+    <p class="hint">Mouse: move to rotate, click to change shape · Camera: open hand spreads, fist gathers, pinch changes shape</p>
+  </div>
+  <video id="video" playsinline muted hidden></video>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
